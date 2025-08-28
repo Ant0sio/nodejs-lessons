@@ -9,7 +9,7 @@ const read = async (): Promise<IUser[]> => {
     const data = await fs.readFile(pathToFile, "utf8");
     return data ? JSON.parse(data) : [];
   } catch (e) {
-    console.log("Помилка запису", e.message);
+    console.log(e.message);
   }
 };
 const write = async (users: IUser[]): Promise<void> => {
