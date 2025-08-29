@@ -1,53 +1,31 @@
 import { ApiError } from "../errors/api.error";
 import { IUser } from "../interfaces/user.interface";
-import { read, write } from "../services/fs.service";
+import { User } from "../models/user.models";
 
 class UserRepository {
   public async getAllUsers(): Promise<IUser[]> {
-    return await read();
+    return await User.find({});
   }
-  public async getById(userId: number): Promise<IUser> {
-    const users = await read();
-    const user = users.find((user) => user.id === userId);
+  public async getById(userId): Promise<IUser> {
+    const user = await User.findById(userId);
     if (!user) {
       throw new ApiError("User not found", 404);
     }
     return user;
   }
-  public async create(dto: IUser): Promise<IUser> {
-    const users = await read();
-    const newUser = {
-      id: users[users.length - 1].id + 1,
-      name: dto.name,
-      age: dto.age,
-      status: dto.status,
-    };
-    users.push(newUser);
-    await write(users);
-    return newUser;
+  public async create(dto): Promise<IUser> {
+    return await User.create(dto);
   }
 
-  public async updateById(userId: number, dto: IUser): Promise<IUser> {
-    const users = await read();
-    const userIndex = users.findIndex((user) => user.id === userId);
-    if (!users[userIndex]) {
+  public async updateById(userId, dto): Promise<IUser> {
+    const user = await User.findByIdAndUpdate(userId, dto, { new: true });
+    if (!user) {
       throw new ApiError("User not found", 404);
     }
-    users[userIndex].name = dto.name;
-    users[userIndex].age = dto.age;
-    users[userIndex].status = dto.status;
-    await write(users);
-    return users[userIndex];
+    return user;
   }
-  public async deleteById(userId: number): Promise<IUser[]> {
-    const users = await read();
-    const userIndex = users.findIndex((user) => user.id === userId);
-    if (!users[userIndex]) {
-      throw new ApiError("User not found", 404);
-    }
-    users.splice(userIndex, 1);
-    await write(users);
-    return users;
+  public async deleteById(userId): Promise<void> {
+    await User.deleteOne({ _id: userId });
   }
 }
 
