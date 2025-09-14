@@ -27,6 +27,9 @@ class UserRepository {
   public async deleteById(userId): Promise<void> {
     await User.deleteOne({ _id: userId });
   }
+  public async getByEmail(email: string): Promise<IUser | null> {
+    return await User.findOne({ email });
+  }
 }
 
 export const userRepository = new UserRepository();

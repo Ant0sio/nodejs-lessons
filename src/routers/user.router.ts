@@ -15,8 +15,6 @@ router.get(
   userController.getById,
 );
 
-router.post("/", bodyValidatorMiddleware(userValidator), userController.create);
-
 router.put(
   "/:userId",
   bodyValidatorMiddleware(userValidator),

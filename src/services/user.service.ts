@@ -8,9 +8,6 @@ class UserService {
   public async getById(userId): Promise<IUser> {
     return await userRepository.getById(userId);
   }
-  public async create(dto: IUser): Promise<IUser> {
-    return await userRepository.create(dto);
-  }
   public async updateById(userId, dto: IUser): Promise<IUser> {
     return await userRepository.updateById(userId, dto);
   }
